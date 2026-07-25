@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'cn.ocvo'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+
+    implementation('cn.ocvo.tool:mail-helper:1.1.1-SNAPSHOT')
+    implementation 'org.yaml:snakeyaml:2.2'
+
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'cn.ocvo.examples.ExampleRunner'
+}
+
+tasks.register('runExamples', JavaExec) {
+    group = 'verification'
+    description = 'Run all mail usage examples and generate report'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'cn.ocvo.examples.ExampleRunner'
+
+    systemProperty 'mail.config.path', project.findProperty('mail.config.path') ?: 'mail.properties'
+}
+
+tasks.register('runExample', JavaExec) {
+    group = 'verification'
+    description = 'Run a single mail usage example (use -Dexample.name=methodName)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'cn.ocvo.examples.ExampleRunner'
+
+    def exampleName = project.findProperty('example.name')
+    if (exampleName) {
+        systemProperty 'example.name', exampleName
+    }
+    systemProperty 'mail.config.path', project.findProperty('mail.config.path') ?: 'mail.properties'
+}
+
+tasks.register('cleanReports', Delete) {
+    group = 'verification'
+    description = 'Clean generated example reports'
+    delete file('build/reports/examples')
+}

@@ -1,0 +1,17 @@
+# =============================================
+# Mail Helper YAML 配置示例
+# =============================================
+mail:
+  host: smtp.qq.com
+  port: "465"
+  ssl:
+    enable: true
+  starttls:
+    enable: false
+  auth:
+    enable: true
+  from: your-email@qq.com
+  user: your-email@qq.com
+  pass: your-authorization-code
+  validate:
+    addresses: true

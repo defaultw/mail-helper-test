@@ -1,0 +1,5 @@
+这是一个测试附件文件，用于演示 mail-helper 的文件附件发送功能。
+This is a test attachment file for demonstrating the file attachment feature of mail-helper.
+
+包含中文和英文内容，用于测试各种 Content-Transfer-Encoding 编码方式。
+Special characters: éñü 中文测试 日本語テスト

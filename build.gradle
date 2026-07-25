@@ -30,26 +30,36 @@ application {
     mainClass = 'cn.ocvo.examples.ExampleRunner'
 }
 
+def resolvedExampleName = project.findProperty('example.name') ?: System.getProperty('example.name') ?: System.getenv('EXAMPLE_NAME') ?: ''
+def resolvedConfigPath = project.findProperty('mail.config.path') ?: System.getenv('MAIL_CONFIG_PATH') ?: 'mail.properties'
+
 tasks.register('runExamples', JavaExec) {
     group = 'verification'
-    description = 'Run all mail usage examples and generate report'
+    description = 'Run mail usage examples (use -Dexample.name=methodName to run a single one)'
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'cn.ocvo.examples.ExampleRunner'
 
-    systemProperty 'mail.config.path', project.findProperty('mail.config.path') ?: 'mail.properties'
+    if (resolvedExampleName) {
+        systemProperty 'example.name', resolvedExampleName
+    }
+    systemProperty 'mail.config.path', resolvedConfigPath
+
+    doFirst {
+        println "示例选择: ${resolvedExampleName ? '单个示例 -> ' + resolvedExampleName : '全部示例'}"
+        println "配置文件: ${resolvedConfigPath}"
+    }
 }
 
 tasks.register('runExample', JavaExec) {
     group = 'verification'
-    description = 'Run a single mail usage example (use -Dexample.name=methodName)'
+    description = 'Run a single example (convenience alias for runExamples)'
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'cn.ocvo.examples.ExampleRunner'
 
-    def exampleName = project.findProperty('example.name')
-    if (exampleName) {
-        systemProperty 'example.name', exampleName
+    if (resolvedExampleName) {
+        systemProperty 'example.name', resolvedExampleName
     }
-    systemProperty 'mail.config.path', project.findProperty('mail.config.path') ?: 'mail.properties'
+    systemProperty 'mail.config.path', resolvedConfigPath
 }
 
 tasks.register('cleanReports', Delete) {

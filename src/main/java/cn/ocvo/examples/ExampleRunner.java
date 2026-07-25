@@ -26,7 +26,23 @@ public class ExampleRunner {
         System.out.println();
 
         String exampleName = System.getProperty("example.name", "").trim();
-        String configPath = System.getProperty("mail.config.path", "mail.properties").trim();
+        if (exampleName.isEmpty()) {
+            exampleName = System.getenv("EXAMPLE_NAME");
+            if (exampleName != null) {
+                exampleName = exampleName.trim();
+            } else {
+                exampleName = "";
+            }
+        }
+        String configPath = System.getProperty("mail.config.path", "").trim();
+        if (configPath.isEmpty()) {
+            configPath = System.getenv("MAIL_CONFIG_PATH");
+            if (configPath != null) {
+                configPath = configPath.trim();
+            } else {
+                configPath = "mail.properties";
+            }
+        }
 
         System.out.println("配置文件: " + configPath);
         System.out.println("运行模式: " + (exampleName.isEmpty() ? "全部示例" : "单个示例: " + exampleName));

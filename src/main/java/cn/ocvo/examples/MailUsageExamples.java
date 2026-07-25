@@ -272,9 +272,10 @@ public class MailUsageExamples {
                     .setTitle("内嵌图片测试")
                     .setHtml(true)
                     .setContent("<html><body><h1>内嵌图片测试</h1>"
-                            + "<img src='cid:logo' alt='Logo'/>"
+                            + "<img src='cid:logo' alt='Logo' width='100px' height='100px' />"
                             + "<p>请查看上方图片</p></body></html>")
                     .addInlineImage("logo", imageFile)
+                    .inlineImagesAsDataUri()
                     .send();
             System.out.println("  [OK] 内嵌图片邮件发送成功");
         } catch (Exception e) {

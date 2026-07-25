@@ -13,7 +13,7 @@ repositories {
 
 dependencies {
 
-    implementation('cn.ocvo.tool:mail-helper:1.1.1-SNAPSHOT')
+    implementation('cn.ocvo.tool:mail-helper:1.1.2')
     implementation 'org.yaml:snakeyaml:2.2'
 
 
